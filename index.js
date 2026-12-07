@@ -12,6 +12,9 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth');
 const manifestationRoutes = require('./routes/manifestations');
 const visionboardRoutes = require('./routes/visionboard');
+const noteRoutes = require('./routes/notes');
+const gratitudeRoutes = require('./routes/gratitude');
+const affirmationRoutes = require('./routes/affirmations');
 
 const app = express();
 
@@ -29,6 +32,9 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/manifestations', manifestationRoutes);
 app.use('/api/visionboard', visionboardRoutes);
+app.use('/api/notes', noteRoutes);
+app.use('/api/gratitude', gratitudeRoutes);
+app.use('/api/affirmations', affirmationRoutes);
 
 const PORT = process.env.PORT || 5000;
 
