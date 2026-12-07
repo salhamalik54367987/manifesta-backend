@@ -10,6 +10,8 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 
 const authRoutes = require('./routes/auth');
+const manifestationRoutes = require('./routes/manifestations');
+const visionboardRoutes = require('./routes/visionboard');
 
 const app = express();
 
@@ -25,6 +27,8 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/manifestations', manifestationRoutes);
+app.use('/api/visionboard', visionboardRoutes);
 
 const PORT = process.env.PORT || 5000;
 
