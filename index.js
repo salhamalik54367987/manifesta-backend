@@ -19,7 +19,8 @@ const affirmationRoutes = require('./routes/affirmations');
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+// Gallery ki photo base64 mein aati hai, isliye limit 10 MB rakhi hai
+app.use(express.json({ limit: '10mb' }));
 
 app.get('/', (req, res) => {
   res.json({ message: 'Manifesta backend is running' });
