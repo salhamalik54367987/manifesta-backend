@@ -9,13 +9,16 @@ const visionBoardItemSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    // Photo optional hai. Photo na ho to sirf caption dikhega.
     image: {
       type: String,
-      required: true,
+      required: false,
+      default: null,
       trim: true,
     },
     caption: {
       type: String,
+      required: false,
       default: null,
       trim: true,
     },
